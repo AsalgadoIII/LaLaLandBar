@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -20,11 +20,10 @@ function HomePage() {
 
 export default function App() {
   return (
-    <Router>
-      <div className="min-h-screen bg-brand-dark text-white font-sans selection:bg-brand-red selection:text-white">
-        <Navbar />
-        <main>
-          <Routes>
+    <div className="min-h-screen bg-brand-dark text-white font-sans selection:bg-brand-red selection:text-white">
+      <Navbar />
+      <main>
+        <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/menu" element={<MenuPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
@@ -33,6 +32,5 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </Router>
   );
 }
